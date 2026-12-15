@@ -51,7 +51,6 @@ def test_order_first_step(driver, test_data, use_top_button):
         else:
             button_locator = OrderPageLocators.ORDER_BUTTON_BOTTOM
             entry_point = "Нижняя кнопка"
-        
         allure.attach(entry_point, name="Точка входа", attachment_type=allure.attachment_type.TEXT)
         page.click_order_button(button_locator)
 

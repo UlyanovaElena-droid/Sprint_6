@@ -56,10 +56,8 @@ class OrderPage:
     def select_delivery_date(self, day):
         date_input = self.wait.until(EC.element_to_be_clickable(OrderPageLocators.DATE_INPUT))
         date_input.click()
-
         day_xpath = OrderPageLocators.DATEPICKER_DAY_TEMPLATE.format(date=day)
         day_locator = (By.XPATH, day_xpath)
-
         day_element = self.wait.until(EC.element_to_be_clickable(day_locator))
         day_element.click()
 
@@ -80,7 +78,6 @@ class OrderPage:
             checkbox = self.wait.until(EC.element_to_be_clickable(OrderPageLocators.BLACK_CHECKBOX))
         else:
             raise ValueError("Неизвестный цвет. Используйте 'grey' или 'black'.")
-
         if not checkbox.is_selected():
             checkbox.click()
 
@@ -110,7 +107,6 @@ class OrderPage:
             return True
         except:
             return False
-
 
     def is_order_successful(self):
         try:

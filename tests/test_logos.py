@@ -22,6 +22,7 @@ class TestScooterLogo:
             assert logo_page.is_on_main_page(), f"Ожидался {BASE_URL}, но получен {driver.current_url}"
 
 
+
 @allure.feature("Навигация")
 @allure.story("Работа с логотипами сервиса")
 class TestYandexLogo:

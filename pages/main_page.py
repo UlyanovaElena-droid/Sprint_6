@@ -20,7 +20,5 @@ class MainPage:
         self.driver.execute_script("arguments[0].scrollIntoView(true);", question_element)
 
         question_element.click()
-
         answer_element = self.wait.until(EC.visibility_of_element_located(answer_locator))
-
         return self._normalize_text(answer_element.text) 

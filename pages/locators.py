@@ -66,10 +66,5 @@ class OrderPageLocators:
     VIEW_STATUS_BUTTON = (By.XPATH, "//button[contains(text(), 'Посмотреть статус') and contains(@class, 'Button_Middle')]")
 
 class HeaderLocators:
-    """Локаторы для элементов шапки (логотипы) без использования суффиксов"""
-
-    # Логотип Самоката: ищем по href="/" и классу, содержащему "LogoScooter"
     SCOOTER_LOGO = (By.CSS_SELECTOR, "a[href='/'][class*='LogoScooter']")
-
-    # Логотип Яндекса: ищем по target="_blank", href и классу с "LogoYandex"
     YANDEX_LOGO = (By.CSS_SELECTOR, "a[target='_blank'][href='//yandex.ru'][class*='LogoYandex']") 

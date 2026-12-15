@@ -38,3 +38,4 @@ def test_faq_expansion(driver, q_attr, a_attr, keywords):
             f"Не найдены ключевые фразы: {missing_keywords}\n"
             f"Полученный текст: '{actual_text}'"
         ) 
+        
