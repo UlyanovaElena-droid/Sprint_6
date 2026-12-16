@@ -1,4 +1,5 @@
 # test_faq.py
+
 import pytest
 import allure
 from pages.main_page import MainPage
@@ -38,4 +39,3 @@ def test_faq_expansion(driver, q_attr, a_attr, keywords):
             f"Не найдены ключевые фразы: {missing_keywords}\n"
             f"Полученный текст: '{actual_text}'"
         ) 
-        

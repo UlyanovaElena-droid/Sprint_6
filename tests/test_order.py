@@ -82,3 +82,4 @@ def test_order_first_step(driver, test_data, use_top_button):
 
     with allure.step("7. Финальная проверка: заказ успешно оформлен"):
         assert page.is_order_successful(), "Заказ не оформлен успешно: кнопка 'Посмотреть статус' не появилась" 
+        

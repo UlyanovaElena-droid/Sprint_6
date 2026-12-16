@@ -1,34 +1,28 @@
 # logo_page.py
+from pages.base_page import BasePage
 from constants import BASE_URL
-from selenium.webdriver.support.ui import WebDriverWait
-from selenium.webdriver.support import expected_conditions as EC
 from pages.locators import HeaderLocators
 
-class LogoPage:
+
+class LogoPage(BasePage):
     def __init__(self, driver):
-        self.driver = driver
-        self.wait = WebDriverWait(driver, 10)
+        super().__init__(driver)
 
     def click_scooter_logo(self):
-        scooter_logo = self.wait.until(EC.element_to_be_clickable(HeaderLocators.SCOOTER_LOGO))
-        scooter_logo.click()
-
+        self.click(HeaderLocators.SCOOTER_LOGO) # используем метод из BasePage 
         self.wait.until(lambda d: d.current_url.startswith(BASE_URL))
 
     def is_on_main_page(self):
-
         return self.driver.current_url.startswith(BASE_URL)
 
     def click_yandex_logo(self):
-        yandex_logo = self.wait.until(EC.element_to_be_clickable(HeaderLocators.YANDEX_LOGO))
         original_window = self.driver.current_window_handle
-        original_tabs_count = len(self.driver.window_handles)
-
-        yandex_logo.click()
-        self.wait.until(lambda d: len(d.window_handles) > original_tabs_count)
-        self.driver.switch_to.window(self.driver.window_handles[-1])
-        self.wait.until(lambda d: "yandex.ru" in d.current_url or "dzen.ru" in d.current_url)
-
+        
+        # 1. Клик (уже ждёт появления кнопки внутри BasePage)
+        self.click(HeaderLocators.YANDEX_LOGO)
+        if len(self.driver.window_handles) > 1:
+            self.driver.switch_to.window(self.driver.window_handles[-1])
+            
         return original_window
 
     def is_dzen_opened(self):
