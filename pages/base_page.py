@@ -12,9 +12,7 @@ class BasePage:
         """Найти элемент по локатору."""
         if timeout is None:
             timeout = self.timeout
-        return WebDriverWait(self.driver, timeout).until(
-            EC.presence_of_element_located(locator)
-        )
+        return self.wait.until(EC.presence_of_element_located(locator))
 
     def click(self, locator):
         """Кликнуть по элементу."""
@@ -28,7 +26,35 @@ class BasePage:
     def is_element_present(self, locator, timeout=None):
         """Проверить, есть ли элемент на странице."""
         try:
-            self.find_element(locator, timeout)
+            if timeout is None:
+                timeout = self.timeout
+            temp_wait = WebDriverWait(self.driver, timeout)
+            temp_wait.until(EC.presence_of_element_located(locator))
             return True
         except:
             return False 
+
+    def scroll_to_top(self):
+        """Скроллируем страницу вверх."""
+        self.driver.execute_script("window.scrollTo(0, 0);")
+
+    def scroll_to_bottom(self):
+        """Скроллируем страницу вниз."""
+        self.driver.execute_script("window.scrollTo(0, document.body.scrollHeight);")
+
+    def scroll_into_view(self, element):
+        """Прокручиваем элемент в зону видимости."""
+        self.driver.execute_script("arguments[0].scrollIntoView(true);", element) 
+
+    def wait_for_element_presence(self, locator, timeout=None):
+        """Ждет появления элемента. Инкапсулирует логику ожидания."""
+        if timeout is None:
+            timeout = self.timeout
+        return WebDriverWait(self.driver, timeout).until(lambda d: self.is_element_present(locator)) 
+    
+    def find_station_by_name(self, container_locator, station_name):
+        """Ищет станцию по имени в контейнере списка. Более надёжный поиск."""
+        self.wait_for_element_presence(container_locator)  # ждём появления контейнера
+        xpath = f"//*[contains(normalize-space(text()), '{station_name.strip()}')]"
+        return self.find_element((By.XPATH, xpath)) 
+

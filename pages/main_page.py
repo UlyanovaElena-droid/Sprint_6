@@ -1,7 +1,6 @@
 # main_page.py
 from pages.base_page import BasePage
-from selenium.webdriver.support.ui import WebDriverWait
-from selenium.webdriver.support import expected_conditions as EC
+import allure
 from utils.cookie_utils import accept_cookies
 
 
@@ -13,12 +12,12 @@ class MainPage(BasePage):  # наследуем от BasePage
     def _normalize_text(self, text):
         return ' '.join(text.lower().split())
 
+    @allure.step("Открываю вопрос и получаю ответ")
     def open_question_and_get_answer(self, question_locator, answer_locator):
-        self.driver.execute_script("window.scrollTo(0, document.body.scrollHeight);")
+        self.scroll_to_bottom()
         question_element = self.find_element(question_locator)
-        self.driver.execute_script("arguments[0].scrollIntoView(true);", question_element)
+        self.scroll_into_view(question_element)
         self.click(question_locator)  # клик через метод базового класса
 
-        # Ждём появления ответа через метод find_element
         answer_element = self.find_element(answer_locator)
         return self._normalize_text(answer_element.text) 
