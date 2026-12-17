@@ -1,4 +1,5 @@
 # test_faq.py
+
 import pytest
 import allure
 from pages.main_page import MainPage

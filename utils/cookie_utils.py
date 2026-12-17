@@ -9,7 +9,6 @@ def accept_cookies(driver, timeout=15):
     try:
         btn = wait.until(EC.element_to_be_clickable(CookieLocators.ACCEPT_BUTTON))
         btn.click()
-
         wait.until(EC.invisibility_of_element_located(CookieLocators.ACCEPT_BUTTON))
     except Exception:
         pass
